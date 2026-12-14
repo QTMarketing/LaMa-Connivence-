@@ -90,7 +90,7 @@ export default function StoresClient({ stores }: { stores: Store[] }) {
                   Our Store Locations
                 </h2>
                 <p className="typography-body-lg text-gray-700 mb-6 leading-relaxed">
-                  Find the nearest LaMa convenience store to you. Search by store name, address, or city to quickly locate what you're looking for.
+                  Find the nearest LaMa Convenience store to you. Search by store name, address, or city to quickly locate what you're looking for.
                 </p>
               </motion.div>
 

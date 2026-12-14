@@ -622,7 +622,7 @@ export default function HomeClient({
                 LaMa Rewards
               </h2>
               <p className="typography-body-lg text-gray-600 mb-6">
-                Join our rewards program and start earning points on every purchase. Unlock exclusive deals and save more with Lama.
+                Join our rewards program and start earning points on every purchase. Unlock exclusive deals and save more with LaMa.
               </p>
               <div className="space-y-6 mb-8">
                 <div className="flex items-start gap-4">
@@ -748,7 +748,7 @@ export default function HomeClient({
         <div className="absolute inset-0 z-0">
           <Image
             src="/photos/lama.jpg"
-            alt="LaMa Store"
+            alt="LaMa store"
             fill
             className="object-cover object-top"
             sizes="100vw"
@@ -784,7 +784,7 @@ export default function HomeClient({
             >
               Find Your Nearest
               <br />
-              <span className="text-white">LaMa Convenience Store</span>
+              <span className="text-white">LaMa Convenience</span>
             </h2>
 
             {/* Search Form */}

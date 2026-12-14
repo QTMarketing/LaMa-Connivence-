@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
             >
               <h2 className="typography-h2 text-secondary mb-6">Our Commitment</h2>
               <p className="typography-body text-gray-600 mb-6">
-                LaMa Convenience Store is committed to providing a website that is accessible to the widest possible audience, regardless of technology or ability. We aim to conform to level AA of the World Wide Web Consortium (W3C) Web Content Accessibility Guidelines 2.1.
+                LaMa Convenience is committed to providing a website that is accessible to the widest possible audience, regardless of technology or ability. We aim to conform to level AA of the World Wide Web Consortium (W3C) Web Content Accessibility Guidelines 2.1.
               </p>
               
               <h2 className="typography-h2 text-secondary mb-6 mt-12">Accessibility Features</h2>

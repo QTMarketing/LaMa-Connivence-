@@ -67,7 +67,7 @@ export default function RewardsClient({ faqs }: { faqs: FaqView[] }) {
 
         <section className="bg-[#1A1A1A]">
           <div className="container-standard px-4 text-center py-8 md:py-10">
-            <h3 className="!text-white font-black text-2xl md:text-[42px] mb-2">Join LaMaREWARDS</h3>
+            <h3 className="!text-white font-black text-2xl md:text-[42px] mb-2">Join LaMa Rewards</h3>
             <p className="!text-white text-sm md:text-base mb-4">Sign up or log in to your existing LaMa account.</p>
             <Link
               href="/rewards/dashboard"
@@ -83,7 +83,7 @@ export default function RewardsClient({ faqs }: { faqs: FaqView[] }) {
             <h4 className="text-[#1A1A1A] text-xl md:text-3xl font-medium mb-5">Frequently Asked Questions</h4>
             <div className="h-px bg-[#D9D9D9] mb-6" />
 
-            <h5 className="text-[#1A1A1A] text-2xl md:text-4xl font-black mb-5">LaMa REWARDS FAQ</h5>
+            <h5 className="text-[#1A1A1A] text-2xl md:text-4xl font-black mb-5">LaMa Rewards FAQ</h5>
 
             <ul className="space-y-3 md:space-y-4">
               {faqs.map((item, index) => {

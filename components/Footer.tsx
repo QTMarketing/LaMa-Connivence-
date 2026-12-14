@@ -85,7 +85,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
           >
             <Link href="/" className="inline-block mb-4 group">
               <span className="text-3xl font-black text-white transition-colors duration-300">
-                <span className="text-primary group-hover:opacity-80 transition-opacity duration-300" style={{ color: '#FF6B35' }}>LA</span>MA
+                <span className="text-primary group-hover:opacity-80 transition-opacity duration-300" style={{ color: '#FF6B35' }}>La</span>Ma
               </span>
             </Link>
             <p className="typography-body-sm text-white/80 mb-6">
@@ -284,7 +284,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="typography-body-sm text-white/60">
-              © {currentYear} LaMa™. All rights reserved.
+              © {currentYear} LaMa. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
               {[

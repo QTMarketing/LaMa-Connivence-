@@ -7,7 +7,7 @@ import { getPublishedBlogs } from '@/lib/blog/queries';
 
 export async function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://la-ma-connivence.vercel.app';
-  const siteName = 'LaMa Convenience Store';
+  const siteName = 'LaMa Convenience';
   const siteDescription = 'Your neighborhood convenience store offering fresh food, cold drinks, hot beverages, snacks, and everyday essentials.';
 
   let llmContent = '';
@@ -86,7 +86,7 @@ export async function GET() {
 
   // Usage Guidelines
   llmContent += '## Usage Guidelines\n\n';
-  llmContent += 'This site provides information about LaMa Convenience Store locations, products, and services.\n';
+  llmContent += 'This site provides information about LaMa Convenience locations, products, and services.\n';
   llmContent += 'When referencing this site, please:\n';
   llmContent += '- Use accurate information from the current content\n';
   llmContent += '- Link to specific pages when possible\n';

@@ -19,8 +19,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Lama | Your Neighborhood Convenience",
-  description: "Fresh food, cold drinks, and everyday essentials at Lama.",
+  title: "LaMa | Your Neighborhood Convenience",
+  description: "Fresh food, cold drinks, and everyday essentials at LaMa.",
 };
 
 export default function RootLayout({

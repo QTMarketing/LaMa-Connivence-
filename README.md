@@ -1,4 +1,4 @@
-# Lama
+# LaMa
 
 A clean, minimal convenience store website.
 

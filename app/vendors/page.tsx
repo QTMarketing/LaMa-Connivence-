@@ -25,7 +25,7 @@ export default function VendorsPage() {
             >
               <h2 className="typography-h2 text-secondary mb-6">Become a Vendor</h2>
               <p className="typography-body text-gray-600 mb-6">
-                LaMa Convenience Store is always looking for quality products to offer our customers. If you're a vendor or supplier interested in partnering with us, we'd love to hear from you.
+                LaMa Convenience is always looking for quality products to offer our customers. If you're a vendor or supplier interested in partnering with us, we'd love to hear from you.
               </p>
               
               <h2 className="typography-h2 text-secondary mb-6 mt-12">What We're Looking For</h2>
