@@ -89,19 +89,49 @@ function buildText(
     .join('\n');
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 /**
- * Notifies the careers inbox. Called after the application row is committed, so
- * a mail failure is logged and swallowed rather than losing the application.
- * Returns whether the mail actually went out.
+ * CAREERS_NOTIFY_EMAIL may be one address or several, separated by commas
+ * or semicolons. Resend needs an array; a single comma-joined string is rejected.
+ */
+function parseNotifyEmails(value: string | undefined): string[] {
+  if (!value) return [];
+
+  const seen = new Set<string>();
+  const emails: string[] = [];
+
+  for (const part of value.split(/[,;]/)) {
+    const email = part.trim();
+    if (!EMAIL_PATTERN.test(email)) {
+      if (email) {
+        console.warn(`[careers-email] Ignoring invalid notify address: ${email}`);
+      }
+      continue;
+    }
+
+    const key = email.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    emails.push(email);
+  }
+
+  return emails;
+}
+
+/**
+ * Notifies every address in CAREERS_NOTIFY_EMAIL. Called after the application
+ * row is committed, so a mail failure is logged and swallowed rather than
+ * losing the application. Returns whether the mail actually went out.
  */
 export async function sendApplicationNotification(
   application: ApplicationNotification,
 ): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CAREERS_NOTIFY_EMAIL;
+  const to = parseNotifyEmails(process.env.CAREERS_NOTIFY_EMAIL);
   const from = process.env.CAREERS_FROM_EMAIL;
 
-  if (!apiKey || !to || !from) {
+  if (!apiKey || to.length === 0 || !from) {
     console.warn(
       '[careers-email] RESEND_API_KEY, CAREERS_NOTIFY_EMAIL or CAREERS_FROM_EMAIL is unset; skipping notification.',
     );

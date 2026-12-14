@@ -8,7 +8,7 @@ export default function FranchisePage() {
     <div className="min-h-screen bg-white">
       <InnerHero
         title="Franchise Opportunities"
-        subtitle="Own your own LaMa Convenience Store and join a growing brand."
+        subtitle="Own your own LaMa Convenience store and join a growing brand."
         imageAlt="LaMa food on orange"
       />
 

@@ -37,9 +37,9 @@ export interface HeroSlideView {
 /** Seeded FAQ copy — the same 11 Q&As that used to live inside the rewards page. */
 export const FAQ_SEED: Array<{ question: string; answer: string }> = [
   {
-    question: 'What is LaMa REWARDS?',
+    question: 'What is LaMa Rewards?',
     answer:
-      'LaMa REWARDS is our loyalty program inside the LaMa app. Members earn points on eligible purchases, unlock member-only offers, and redeem points for free or discounted items.',
+      'LaMa Rewards is our loyalty program inside the LaMa app. Members earn points on eligible purchases, unlock member-only offers, and redeem points for free or discounted items.',
   },
   {
     question: 'How does it work?',
@@ -72,7 +72,7 @@ export const FAQ_SEED: Array<{ question: string; answer: string }> = [
       'Yes, in most cases. Reach out to support with both account emails or phone numbers, and we can help consolidate balances after ownership verification.',
   },
   {
-    question: 'How long do my LaMa REWARDS points last?',
+    question: 'How long do my LaMa Rewards points last?',
     answer:
       'Points are valid for 12 months from the date they are earned. Any account activity, such as earning or redeeming, helps keep your rewards status active.',
   },
@@ -87,7 +87,7 @@ export const FAQ_SEED: Array<{ question: string; answer: string }> = [
       'After scanning, the checkout screen should show your member confirmation. Your receipt and in-app activity history will also display the points earned for that transaction once it processes.',
   },
   {
-    question: 'Are there limitations with the use of LaMa REWARDS points?',
+    question: 'Are there limitations with the use of LaMa Rewards points?',
     answer:
       'Yes. Rewards generally cannot be exchanged for cash, may exclude restricted products, and usually cannot be combined with certain limited-time offers unless explicitly stated in the reward terms.',
   },

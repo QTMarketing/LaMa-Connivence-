@@ -54,10 +54,10 @@ Resend API key for job application notifications.
 
 ### `CAREERS_NOTIFY_EMAIL`
 
-Where new job applications are sent.
+Where new job applications are sent. One address, or several separated by commas. Each address receives the same notification.
 
 ```
-CAREERS_NOTIFY_EMAIL=suzee@quicktrackinc.com
+CAREERS_NOTIFY_EMAIL=suzee@quicktrackinc.com,susan.paudel@quicktrackinc.com
 ```
 
 ### `CAREERS_FROM_EMAIL`

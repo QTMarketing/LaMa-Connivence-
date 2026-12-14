@@ -40,7 +40,7 @@ export const deals: Deal[] = [
   {
     id: 2,
     title: 'Bahama Mama Smoked Cheddar',
-    description: 'Smoked sausage loaded with cheddar flavour — a fan favourite at every Lama store.',
+    description: 'Smoked sausage loaded with cheddar flavour — a fan favourite at every LaMa store.',
     image: CAMPAIGN.cheddar,
     category: 'grill-items',
     savings: 'Just $2',
