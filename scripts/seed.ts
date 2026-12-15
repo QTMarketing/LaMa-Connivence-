@@ -37,7 +37,7 @@ import {
 import { deals as DEAL_SEED } from '../lib/dealsData';
 import { drinks as DRINK_SEED } from '../lib/drinksData';
 import { products as PRODUCT_SEED } from '../lib/productData';
-import { SITE_SETTING_KEYS } from '../lib/settings/keys';
+import { DEFAULT_CONTACT_EMAIL, SITE_SETTING_KEYS } from '../lib/settings/keys';
 import { FAQ_SEED, HERO_SLIDE_SEED } from '../lib/settings/queries';
 import { stores as STORE_SEED } from '../lib/storeData';
 
@@ -348,11 +348,19 @@ async function seedContent() {
     console.log(`skipped  hero slides (${existingSlides.count} already present)`);
   }
 
-  // Settings keys are created empty so the admin form always has something to
-  // edit. Real phone/email/socials are not known yet — leave them blank.
+  // Other keys stay empty until a real value is confirmed. The public
+  // contact address is known, so new databases start with it filled in.
+  const settingDefaults: Partial<Record<(typeof SITE_SETTING_KEYS)[number], string>> = {
+    contact_email: DEFAULT_CONTACT_EMAIL,
+  };
   await db
     .insert(siteSettings)
-    .values(SITE_SETTING_KEYS.map((key) => ({ key, value: '' })))
+    .values(
+      SITE_SETTING_KEYS.map((key) => ({
+        key,
+        value: settingDefaults[key] ?? '',
+      })),
+    )
     .onConflictDoNothing();
   console.log(`ensured  ${SITE_SETTING_KEYS.length} site_settings keys`);
 }
