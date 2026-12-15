@@ -15,8 +15,8 @@ export const rewardFeatures: RewardFeature[] = [
   {
     slug: 'digital-wallet',
     title: 'Digital Wallet',
-    cardImage: '/foo/coco.png',
-    heroImage: '/foo/coco.png',
+    cardImage: '/foo/coco.webp',
+    heroImage: '/foo/coco.webp',
     shortDescription: 'Pay securely, track rewards, and keep every receipt in one place.',
     heroSubtitle: 'A faster way to pay and manage rewards in the LaMa app.',
     overview: [
@@ -43,15 +43,15 @@ export const rewardFeatures: RewardFeature[] = [
       },
     ],
     gallery: [
-      { image: '/foo/coco.png', alt: 'Digital wallet checkout promotion' },
-      { image: '/prommo.png', alt: 'Rewards and offers visual for wallet users' },
+      { image: '/foo/coco.webp', alt: 'Digital wallet checkout promotion' },
+      { image: '/prommo.webp', alt: 'Rewards and offers visual for wallet users' },
     ],
   },
   {
     slug: 'savings',
     title: 'Savings',
-    cardImage: '/photos/red.png',
-    heroImage: '/photos/red.png',
+    cardImage: '/photos/red.webp',
+    heroImage: '/photos/red.webp',
     shortDescription: 'Unlock weekly offers, bonus deals, and member pricing opportunities.',
     heroSubtitle: 'Save more on everyday purchases with member-focused offers.',
     overview: [
@@ -78,15 +78,15 @@ export const rewardFeatures: RewardFeature[] = [
       },
     ],
     gallery: [
-      { image: '/photos/red.png', alt: 'Savings feature with beverage deal creative' },
-      { image: '/photos/c.png', alt: 'Additional promotional savings visual' },
+      { image: '/photos/red.webp', alt: 'Savings feature with beverage deal creative' },
+      { image: '/photos/c.webp', alt: 'Additional promotional savings visual' },
     ],
   },
   {
     slug: 'mobile-checkout',
     title: 'Mobile Checkout',
-    cardImage: '/photos/c.png',
-    heroImage: '/foo/burger.jpg',
+    cardImage: '/photos/c.webp',
+    heroImage: '/foo/burger.webp',
     shortDescription: 'Shop at your own pace and move through checkout with less waiting.',
     heroSubtitle: 'A smoother in-store checkout experience designed for speed.',
     overview: [
@@ -113,8 +113,8 @@ export const rewardFeatures: RewardFeature[] = [
       },
     ],
     gallery: [
-      { image: '/foo/burger.jpg', alt: 'Mobile checkout campaign artwork' },
-      { image: '/photos/c.png', alt: 'Checkout speed and value promotional image' },
+      { image: '/foo/burger.webp', alt: 'Mobile checkout campaign artwork' },
+      { image: '/photos/c.webp', alt: 'Checkout speed and value promotional image' },
     ],
   },
 ];

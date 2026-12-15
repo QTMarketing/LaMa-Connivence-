@@ -1,16 +1,16 @@
 /**
  * Pack shots for drink brand tiles.
  * All paths are files that exist under /public/brands (clean names).
- * Pepsi is the known-good pattern: JPEG, white well, no mix-blend.
+ * Pepsi is the known-good pattern: WebP pack shot, white well, no mix-blend.
  */
 const FILES = {
   monster: '/brands/monster.webp',
-  'red-bull': '/brands/red-bull.png',
-  celsius: '/brands/celsius.png',
+  'red-bull': '/brands/red-bull.webp',
+  celsius: '/brands/celsius.webp',
   ghost: '/brands/ghost.webp',
   c4: '/brands/c4.webp',
-  'alani-nu': '/brands/alani-nu.png',
-  pepsi: '/brands/pepsi.jpg',
+  'alani-nu': '/brands/alani-nu.webp',
+  pepsi: '/brands/pepsi.webp',
   gatorade: '/brands/gatorade.webp',
 } as const;
 

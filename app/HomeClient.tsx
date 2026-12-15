@@ -200,7 +200,7 @@ export default function HomeClient({
           >
             {/* FIFA collab photo */}
             <Image
-              src="/foo/coke.jpg"
+              src="/foo/coke.webp"
               alt="Fans celebrating with Coca-Cola"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -225,7 +225,7 @@ export default function HomeClient({
           >
             {/* Coke six-pack product shot */}
             <Image
-              src="/foo/coke-sixpack.png"
+              src="/foo/coke-sixpack.webp"
               alt="Six-pack of Coca-Cola Original Taste glass bottles"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

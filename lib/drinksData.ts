@@ -25,7 +25,7 @@ export const drinks: Drink[] = [
     id: 2,
     title: 'Pepsi Max Bundle',
     description: 'Get 2 Pepsi Max bottles for just $5.99. Double the refreshment!',
-    image: '/brands/pepsi.jpg',
+    image: '/brands/pepsi.webp',
     category: 'buy-2-save',
     savings: 'Save $2.00',
     featured: true,
