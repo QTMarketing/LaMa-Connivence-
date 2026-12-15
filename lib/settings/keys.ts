@@ -22,9 +22,11 @@ export interface SiteSettings {
   socialTwitter: string;
 }
 
+export const DEFAULT_CONTACT_EMAIL = 'marketing@quicktrackinc.com';
+
 export const EMPTY_SITE_SETTINGS: SiteSettings = {
   contactPhone: '',
-  contactEmail: '',
+  contactEmail: DEFAULT_CONTACT_EMAIL,
   contactHours: '',
   socialInstagram: '',
   socialFacebook: '',
@@ -50,7 +52,7 @@ export const SITE_SETTING_FIELDS: Array<{
     key: 'contact_email',
     label: 'Contact email',
     help: 'Public enquiries address. Not the same as CAREERS_NOTIFY_EMAIL.',
-    placeholder: 'hello@example.com',
+    placeholder: DEFAULT_CONTACT_EMAIL,
     type: 'email',
   },
   {
@@ -90,7 +92,7 @@ export function rowsToSettings(
 
   return {
     contactPhone: map.get('contact_phone') ?? '',
-    contactEmail: map.get('contact_email') ?? '',
+    contactEmail: map.get('contact_email')?.trim() || DEFAULT_CONTACT_EMAIL,
     contactHours: map.get('contact_hours') ?? '',
     socialInstagram: map.get('social_instagram') ?? '',
     socialFacebook: map.get('social_facebook') ?? '',
