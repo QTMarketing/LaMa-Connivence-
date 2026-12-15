@@ -15,8 +15,8 @@ export const rewardFeatures: RewardFeature[] = [
   {
     slug: 'digital-wallet',
     title: 'Digital Wallet',
-    cardImage: '/foo/coco.png',
-    heroImage: '/foo/coco.png',
+    cardImage: '/foo/coco.webp',
+    heroImage: '/foo/coco.webp',
     shortDescription: 'Pay securely, track rewards, and keep every receipt in one place.',
     heroSubtitle: 'A faster way to pay and manage rewards in the LaMa app.',
     overview: [
@@ -43,7 +43,7 @@ export const rewardFeatures: RewardFeature[] = [
       },
     ],
     gallery: [
-      { image: '/foo/coco.png', alt: 'Digital wallet checkout promotion' },
+      { image: '/foo/coco.webp', alt: 'Digital wallet checkout promotion' },
       { image: '/prommo.png', alt: 'Rewards and offers visual for wallet users' },
     ],
   },
