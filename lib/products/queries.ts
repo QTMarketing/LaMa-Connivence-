@@ -1,5 +1,6 @@
 import { asc } from 'drizzle-orm';
 
+import { productImageWebp } from '@/lib/campaignImages';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
 import { products as productsTable, type Product as ProductRow } from '@/lib/db/schema';
@@ -10,7 +11,7 @@ function toProductView(row: ProductRow): Product {
     id: row.id,
     name: row.name,
     description: row.description,
-    image: row.image,
+    image: productImageWebp(row.image),
     category: row.category,
     price: row.price ?? undefined,
     featured: row.featured,

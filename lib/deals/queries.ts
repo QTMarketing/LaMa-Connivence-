@@ -1,5 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
 
+import { productImageWebp } from '@/lib/campaignImages';
 import { deals as DEAL_SEED, type Deal } from '@/lib/dealsData';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
@@ -17,7 +18,7 @@ function toDealView(row: DealRow): Deal {
     id: row.id,
     title: row.title,
     description: row.description,
-    image: row.image,
+    image: productImageWebp(row.image),
     category: row.category,
     savings: row.savings,
     expirationDate: row.expirationDate ?? undefined,

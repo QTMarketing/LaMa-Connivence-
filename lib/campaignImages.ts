@@ -13,16 +13,16 @@ export const CAMPAIGN = {
   carwash: '/campaign/unsplash-carwash.jpg',
   rewards: '/campaign/rewards-gift-burst.png',
   rewardsIllustration: '/campaign/rewards-unbox.png',
-  sausage: '/campaign/unsplash-sausage.jpg',
-  cheddar: '/campaign/unsplash-cheddar.jpg',
+  sausage: '/campaign/unsplash-sausage.webp',
+  cheddar: '/campaign/unsplash-cheddar.webp',
   taquito: '/campaign/cut-crispitos.webp',
   tornado: '/campaign/ad-tornado-16x9.webp',
-  frank: '/campaign/unsplash-sausage.jpg',
+  frank: '/campaign/unsplash-sausage.webp',
   bites: '/campaign/cut-rollerbites.webp',
-  pizza: '/campaign/promo-pizza-solo.png',
-  coffee: '/campaign/promo-coffee-brand.png',
-  drinks: '/campaign/promo-drinks-solo.png',
-  combo: '/campaign/promo-combo-solo.png',
+  pizza: '/campaign/promo-pizza-solo.webp',
+  coffee: '/campaign/promo-coffee-brand.webp',
+  drinks: '/campaign/promo-drinks-solo.webp',
+  combo: '/campaign/promo-combo-solo.webp',
   promoComboHz: '/campaign/promo-combo-hz.webp',
   promoBlobCoffee: '/campaign/promo-blob-coffee.webp',
   promoBlobDrinks: '/campaign/promo-blob-drinks.webp',
@@ -42,6 +42,28 @@ export const CAMPAIGN = {
   cutGrocery: '/campaign/cut-grocery.webp',
 } as const;
 
-// DEAL_IMAGE_REMAP lived here to rewrite stale image paths that the old
-// localStorage admin had saved into deal records. Deals now come from Postgres
-// with whatever image the admin actually set, so the workaround is gone.
+/** Older product shots saved as JPG or PNG. Stored rows keep those paths. */
+const PRODUCT_IMAGE_WEBP: Record<string, string> = {
+  '/campaign/unsplash-sausage.jpg': '/campaign/unsplash-sausage.webp',
+  '/campaign/unsplash-cheddar.jpg': '/campaign/unsplash-cheddar.webp',
+  '/campaign/promo-pizza-solo.png': '/campaign/promo-pizza-solo.webp',
+  '/campaign/promo-coffee-brand.png': '/campaign/promo-coffee-brand.webp',
+  '/campaign/promo-drinks-solo.png': '/campaign/promo-drinks-solo.webp',
+  '/campaign/promo-combo-solo.png': '/campaign/promo-combo-solo.webp',
+  '/foo/burger.jpg': '/foo/burger.webp',
+  '/foo/coke.jpg': '/foo/coke.webp',
+  '/foo/coke-sixpack.png': '/foo/coke-sixpack.webp',
+  '/foo/coffee.jpg': '/foo/coffee.webp',
+  '/brands/red-bull.png': '/brands/red-bull.webp',
+  '/brands/celsius.png': '/brands/celsius.webp',
+  '/brands/alani-nu.png': '/brands/alani-nu.webp',
+  '/brands/pepsi.jpg': '/brands/pepsi.webp',
+  '/photos/red.png': '/photos/red.webp',
+  '/photos/c.png': '/photos/c.webp',
+  '/prommo.png': '/prommo.webp',
+};
+
+/** Serve the WebP product shot when a stored path still points at the older file. */
+export function productImageWebp(src: string): string {
+  return PRODUCT_IMAGE_WEBP[src] ?? src;
+}

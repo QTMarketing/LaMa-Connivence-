@@ -3,7 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
 import { faqs, heroSlides, siteSettings } from '@/lib/db/schema';
-import { CAMPAIGN } from '@/lib/campaignImages';
+import { CAMPAIGN, productImageWebp } from '@/lib/campaignImages';
 
 import {
   EMPTY_SITE_SETTINGS,
@@ -190,7 +190,7 @@ export async function getPublishedHeroSlides(): Promise<HeroSlideView[]> {
         italicText: row.italicText,
         headline: row.headline,
         bodyText: row.bodyText,
-        image: row.image,
+        image: productImageWebp(row.image),
         alt: row.alt,
         ctaText: row.ctaText,
         ctaLink: row.ctaLink,
@@ -253,7 +253,7 @@ export async function adminListHeroSlides(): Promise<HeroSlideView[]> {
     italicText: row.italicText,
     headline: row.headline,
     bodyText: row.bodyText,
-    image: row.image,
+    image: productImageWebp(row.image),
     alt: row.alt,
     ctaText: row.ctaText,
     ctaLink: row.ctaLink,
