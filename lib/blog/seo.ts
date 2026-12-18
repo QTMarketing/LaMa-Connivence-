@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { and, eq } from 'drizzle-orm';
 
-import { BLOG_SEED } from '@/lib/blogData';
+import { BLOG_SEED, RETIRED_PLACEHOLDER_SLUGS } from '@/lib/blogData';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
 import { blogs } from '@/lib/db/schema';
@@ -36,7 +36,9 @@ interface SeoRow {
  * metadata export at all. This is where those fields finally reach the page.
  */
 export async function getBlogSeo(slug: string): Promise<Metadata | null> {
-  const row = await publicRead<SeoRow | null>(
+  if (RETIRED_PLACEHOLDER_SLUGS.includes(slug)) return null;
+
+  const dbRow = await publicRead<SeoRow | null>(
     `getBlogSeo(${slug})`,
     async () => {
       const [found] = await getDb()
@@ -66,9 +68,11 @@ export async function getBlogSeo(slug: string): Promise<Metadata | null> {
 
       return found ?? null;
     },
-    seedSeoRow(slug),
+    null,
   );
 
+  // Code posts (lib/blogData.ts) have no database row until synced.
+  const row = dbRow ?? seedSeoRow(slug);
   if (!row) return null;
 
   const title = row.seoTitle || row.title;

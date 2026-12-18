@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm';
 
-import { BLOG_SEED } from '@/lib/blogData';
+import { BLOG_SEED, RETIRED_PLACEHOLDER_SLUGS } from '@/lib/blogData';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
 import {
@@ -112,12 +112,30 @@ function toBlogEditView(
 // Public reads
 // ---------------------------------------------------------------------------
 
+const RETIRED = new Set(RETIRED_PLACEHOLDER_SLUGS);
+
+/** ISO 8601 strings from toISOString() sort correctly as text. */
+function newestFirst(a: { publishedAt: string }, b: { publishedAt: string }) {
+  return b.publishedAt.localeCompare(a.publishedAt);
+}
+
+/**
+ * Database posts plus the posts that ship with the code (lib/blogData.ts),
+ * newest first. Retired placeholders are dropped; on a slug clash the
+ * database row wins, so admin edits take over from the code copy.
+ */
+export function withCodePosts(dbPosts: BlogView[]): BlogView[] {
+  const live = dbPosts.filter((post) => !RETIRED.has(post.slug));
+  const slugs = new Set(live.map((post) => post.slug));
+  return [...live, ...BLOG_SEED.filter((post) => !slugs.has(post.slug))].sort(newestFirst);
+}
+
 /**
  * Published posts, newest first. 'scheduled' is excluded: nothing promotes a
  * scheduled post yet, so treating it as live would publish it early.
  */
 export async function getPublishedBlogs(limit?: number): Promise<BlogView[]> {
-  return publicRead(
+  const dbPosts = await publicRead(
     'getPublishedBlogs',
     async () => {
       const rows = await getDb()
@@ -126,7 +144,8 @@ export async function getPublishedBlogs(limit?: number): Promise<BlogView[]> {
         .leftJoin(categories, eq(blogs.categoryId, categories.id))
         .where(eq(blogs.status, 'published'))
         .orderBy(desc(blogs.publishedAt))
-        .limit(limit ?? 100);
+        // Headroom for retired placeholders, which are filtered out below.
+        .limit((limit ?? 100) + RETIRED.size);
 
       const tagsByBlog = await loadTags(rows.map((row) => row.blog.id));
 
@@ -134,14 +153,18 @@ export async function getPublishedBlogs(limit?: number): Promise<BlogView[]> {
         toBlogView(row.blog, row.category, tagsByBlog.get(row.blog.id) ?? []),
       );
     },
-    limit ? BLOG_SEED.slice(0, limit) : BLOG_SEED,
+    [],
   );
+
+  return withCodePosts(dbPosts).slice(0, limit ?? 100);
 }
 
 export async function getPublishedBlogBySlug(
   slug: string,
 ): Promise<BlogView | null> {
-  return publicRead(
+  if (RETIRED.has(slug)) return null;
+
+  const dbPost = await publicRead(
     `getPublishedBlogBySlug(${slug})`,
     async () => {
       const [row] = await getDb()
@@ -160,33 +183,18 @@ export async function getPublishedBlogBySlug(
         tagsByBlog.get(row.blog.id) ?? [],
       );
     },
-    BLOG_SEED.find((post) => post.slug === slug) ?? null,
+    null,
   );
+
+  return dbPost ?? BLOG_SEED.find((post) => post.slug === slug) ?? null;
 }
 
 export async function getRelatedBlogs(
   slug: string,
   limit = 3,
 ): Promise<BlogView[]> {
-  return publicRead(
-    `getRelatedBlogs(${slug})`,
-    async () => {
-      const rows = await getDb()
-        .select({ blog: blogs, category: categories })
-        .from(blogs)
-        .leftJoin(categories, eq(blogs.categoryId, categories.id))
-        .where(and(eq(blogs.status, 'published'), ne(blogs.slug, slug)))
-        .orderBy(desc(blogs.publishedAt))
-        .limit(limit);
-
-      const tagsByBlog = await loadTags(rows.map((row) => row.blog.id));
-
-      return rows.map((row) =>
-        toBlogView(row.blog, row.category, tagsByBlog.get(row.blog.id) ?? []),
-      );
-    },
-    BLOG_SEED.filter((post) => post.slug !== slug).slice(0, limit),
-  );
+  const posts = await getPublishedBlogs();
+  return posts.filter((post) => post.slug !== slug).slice(0, limit);
 }
 
 /**
@@ -197,7 +205,7 @@ export async function getRelatedBlogs(
 export async function getPublishedBlogSlugs(): Promise<
   Array<{ slug: string; title: string; updatedAt: Date; featuredImage: string }>
 > {
-  return publicRead(
+  const dbRows = await publicRead(
     'getPublishedBlogSlugs',
     async () => {
       const rows = await getDb()
@@ -216,13 +224,20 @@ export async function getPublishedBlogSlugs(): Promise<
         featuredImage: row.featuredImage || BLOG_COVER_FALLBACK,
       }));
     },
-    BLOG_SEED.map((post) => ({
+    [],
+  );
+
+  const live = dbRows.filter((row) => !RETIRED.has(row.slug));
+  const slugs = new Set(live.map((row) => row.slug));
+  return [
+    ...live,
+    ...BLOG_SEED.filter((post) => !slugs.has(post.slug)).map((post) => ({
       slug: post.slug,
       title: post.title,
       updatedAt: new Date(post.updatedAt ?? post.publishedAt),
       featuredImage: post.featuredImage,
     })),
-  );
+  ];
 }
 
 // ---------------------------------------------------------------------------

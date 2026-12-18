@@ -1,9 +1,12 @@
 import type { BlogView } from '@/lib/blog/types';
 
 /**
- * Seed data only. Reads live in lib/blog/queries.ts and go to Postgres; this
- * array is what the seeder inserts and what public pages fall back to when the
- * database is unreachable.
+ * Blog posts that ship with the code. Public pages ALWAYS show these, merged
+ * with whatever published posts the database holds (lib/blog/queries.ts), so
+ * they appear even when nobody can access the database to add them. If a
+ * database post has the same slug, the database version wins, so an editor's
+ * changes in Admin → Blog take over. The seeder and `npm run db:sync-blog` also
+ * copy them into Postgres.
  *
  * Real content only — no placeholder posts. Every fact comes from the press
  * sources linked at the end of each post. Add new posts through the admin editor.
@@ -18,6 +21,18 @@ import type { BlogView } from '@/lib/blog/types';
  * Ids are the deterministic uuids the seeder uses, so a fallback render and a
  * live render produce the same React keys.
  */
+/**
+ * Slugs of the old placeholder posts ("Grand Opening in Downtown", ...). An
+ * earlier seed put them in the database; public pages hide them and their URLs
+ * 404 even while the rows still exist. They stay visible in Admin → Blog.
+ */
+export const RETIRED_PLACEHOLDER_SLUGS = [
+  'grand-opening-downtown',
+  'perfect-brew-guide',
+  'community-first',
+  'new-snack-arrivals',
+];
+
 export const BLOG_SEED: BlogView[] = [
   {
     id: '00000000-0000-4000-8000-000000000101',
