@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Check } from 'lucide-react';
 
 import ApplicationForm from '@/components/careers/ApplicationForm';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbList, jobPostingJsonLd, pageMetadata } from '@/lib/seo/pages';
+import { getAllStores } from '@/lib/stores/queries';
 import {
   getEligibleStoresForJob,
   getPublicJobBySlug,
@@ -26,10 +29,11 @@ export async function generateMetadata({
     return { title: 'Job not found | LaMa Convenience' };
   }
 
-  return {
-    title: `${job.title} | Careers at LaMa Convenience`,
-    description: job.summary,
-  };
+  return pageMetadata(
+    `${job.title} | Careers at LaMa Convenience`,
+    job.summary,
+    `/careers/${job.slug}`,
+  );
 }
 
 export default async function JobPage({ params, searchParams }: JobPageProps) {
@@ -54,8 +58,22 @@ export default async function JobPage({ params, searchParams }: JobPageProps) {
     job.payRange,
   ].filter(Boolean) as string[];
 
+  // A chain-wide job is open at every store. When the careers store query has
+  // nothing (no database), fall back to the store list, which has seed data.
+  const jobPlaces =
+    eligibleStores.length === 0 && job.locationScope === 'chain'
+      ? (await getAllStores()).map((s) => ({ city: s.city || null, state: s.state || null }))
+      : eligibleStores;
+  const jobPosting = jobPostingJsonLd(job, jobPlaces);
+  const crumbs = breadcrumbList([
+    { name: 'Home', path: '/' },
+    { name: 'Careers', path: '/careers' },
+    { name: job.title, path: `/careers/${job.slug}` },
+  ]);
+
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={jobPosting ? [jobPosting, crumbs] : [crumbs]} />
       <section className="border-b border-[#E2E8F0] bg-[#FFF6EC] px-4 py-10 md:px-6 md:py-14">
         <div className="container-standard">
           <Link

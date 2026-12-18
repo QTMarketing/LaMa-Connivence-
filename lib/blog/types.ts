@@ -27,6 +27,8 @@ export interface BlogView {
   author: string;
   /** ISO 8601. Formatting is the component's job, not the database's. */
   publishedAt: string;
+  /** ISO 8601. Absent on seed posts, which are never edited after publishing. */
+  updatedAt?: string;
   category: TaxonomyTerm | null;
   tags: TaxonomyTerm[];
 }

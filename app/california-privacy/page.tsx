@@ -6,8 +6,12 @@ import LegalPage, {
   LegalList,
   LegalSection,
 } from '@/components/LegalPage';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/california-privacy') },
   title: 'California Privacy Rights | LaMa Convenience',
   description:
     'Information for California residents about the personal information LaMa Convenience collects and the privacy rights available to them.',
@@ -17,6 +21,8 @@ export const dynamic = 'force-dynamic';
 
 export default function CaliforniaPrivacyPage() {
   return (
+    <>
+      <JsonLd data={pageJsonLd({ name: 'California Privacy Rights', description: metadata.description ?? undefined, path: '/california-privacy', crumbs: [{ name: 'California Privacy Rights', path: '/california-privacy' }] })} />
     <LegalPage
       title="California Privacy Rights"
       subtitle="Information for California residents about their personal information."
@@ -105,5 +111,6 @@ export default function CaliforniaPrivacyPage() {
         </p>
       </LegalSection>
     </LegalPage>
+    </>
   );
 }

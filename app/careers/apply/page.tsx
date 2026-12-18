@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
 import ApplicationForm from '@/components/careers/ApplicationForm';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/careers/apply') },
   title: 'Send your details | Careers at LaMa Convenience',
   description:
     'Not seeing the right role? Send LaMa Convenience your details and we will contact you when a shift opens near you.',
@@ -12,6 +16,8 @@ export const metadata: Metadata = {
 
 export default function GeneralApplicationPage() {
   return (
+    <>
+      <JsonLd data={pageJsonLd({ name: 'Send your details', description: metadata.description ?? undefined, path: '/careers/apply', crumbs: [{ name: 'Careers', path: '/careers' }, { name: 'Send your details', path: '/careers/apply' }] })} />
     <div className="min-h-screen bg-white">
       <section className="border-b border-[#E2E8F0] bg-[#FFF6EC] px-4 py-10 md:px-6 md:py-14">
         <div className="container-standard">
@@ -40,5 +46,6 @@ export default function GeneralApplicationPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

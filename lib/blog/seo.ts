@@ -5,6 +5,9 @@ import { BLOG_SEED } from '@/lib/blogData';
 import { getDb } from '@/lib/db/client';
 import { publicRead } from '@/lib/db/fallback';
 import { blogs } from '@/lib/db/schema';
+import { SITE_NAME, absoluteUrl } from '@/lib/seo/site';
+
+import { blogPostPath } from './schema';
 
 interface SeoRow {
   title: string;
@@ -70,12 +73,15 @@ export async function getBlogSeo(slug: string): Promise<Metadata | null> {
 
   const title = row.seoTitle || row.title;
   const description = row.seoDescription || row.excerpt || undefined;
-  const image = row.ogImage || row.featuredImage || undefined;
+  const rawImage = row.ogImage || row.featuredImage;
+  const image = rawImage ? absoluteUrl(rawImage) : undefined;
+  const url = absoluteUrl(blogPostPath(slug));
 
   return {
     title,
     description,
-    alternates: row.canonicalUrl ? { canonical: row.canonicalUrl } : undefined,
+    // Editors can point elsewhere; otherwise the post is its own canonical.
+    alternates: { canonical: row.canonicalUrl || url },
     robots: {
       index: row.robotsIndex,
       follow: row.robotsFollow,
@@ -84,6 +90,8 @@ export async function getBlogSeo(slug: string): Promise<Metadata | null> {
     },
     openGraph: {
       type: 'article',
+      url,
+      siteName: SITE_NAME,
       title: row.ogTitle || title,
       description: row.ogDescription || description,
       images: image ? [image] : undefined,
@@ -94,7 +102,7 @@ export async function getBlogSeo(slug: string): Promise<Metadata | null> {
       card: 'summary_large_image',
       title: row.twitterTitle || row.ogTitle || title,
       description: row.twitterDescription || row.ogDescription || description,
-      images: row.twitterImage || image ? [row.twitterImage || image!] : undefined,
+      images: row.twitterImage ? [absoluteUrl(row.twitterImage)] : image ? [image] : undefined,
     },
   };
 }

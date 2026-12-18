@@ -7,8 +7,12 @@ import { getOpenJobs, getRegions } from '@/lib/careers/queries';
 import { isDatabaseConfigured } from '@/lib/db/client';
 
 import CareersBody from './CareersBody';
+import JsonLd from '@/components/JsonLd';
+import { itemList, pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/careers') },
   title: 'Careers | LaMa Convenience',
   description:
     'Full-time and part-time jobs at LaMa Convenience across Texas, Louisiana, Oklahoma, Arkansas, Mississippi and New Mexico.',
@@ -18,7 +22,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const HIRING_FACTS = [
-  { icon: MapPin, label: '96 stores across six states' },
+  { icon: MapPin, label: '136 stores across six states (as\u00a0of\u00a02026)' },
   { icon: CalendarClock, label: 'Full-time and part-time shifts' },
   { icon: TrendingUp, label: 'Shift lead and manager tracks' },
 ];
@@ -35,6 +39,8 @@ export default async function CareersPage() {
   }
 
   return (
+    <>
+      <JsonLd data={pageJsonLd({ type: 'CollectionPage', name: 'Careers', description: metadata.description ?? undefined, path: '/careers', crumbs: [{ name: 'Careers', path: '/careers' }] }, { mainEntity: itemList(jobs.map((job) => ({ name: job.title, path: `/careers/${job.slug}` }))) })} />
     <div className="min-h-screen bg-white">
       <CategoryBand
         heading="h1"
@@ -74,5 +80,6 @@ export default async function CareersPage() {
 
       <CareersBody jobs={jobs} regions={regions} />
     </div>
+    </>
   );
 }

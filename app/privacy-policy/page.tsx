@@ -6,8 +6,12 @@ import LegalPage, {
   LegalList,
   LegalSection,
 } from '@/components/LegalPage';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/privacy-policy') },
   title: 'Privacy Policy | LaMa Convenience',
   description:
     'What personal information LaMa Convenience collects through this website, how it is used, who it is shared with, and the choices you have.',
@@ -18,6 +22,8 @@ export const dynamic = 'force-dynamic';
 
 export default function PrivacyPolicyPage() {
   return (
+    <>
+      <JsonLd data={pageJsonLd({ name: 'Privacy Policy', description: metadata.description ?? undefined, path: '/privacy-policy', crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy' }] })} />
     <LegalPage
       title="Privacy Policy"
       subtitle="How we collect, use, and protect your personal information."
@@ -203,5 +209,6 @@ export default function PrivacyPolicyPage() {
         <LegalContact purpose="For privacy questions, or to make any of the requests described above:" />
       </LegalSection>
     </LegalPage>
+    </>
   );
 }

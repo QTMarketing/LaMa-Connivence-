@@ -77,7 +77,7 @@ export default function HeroCampaignBand({
       <div className="container-standard relative z-10 px-4 md:px-6">
         <div className="grid items-center gap-8 py-14 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:py-20">
           {/* Copy — real HTML, so it is selectable, translatable and indexable. */}
-          <div className="hero-campaign-copy">
+          <div className="hero-campaign-copy relative z-10">
             {eyebrow && (
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#1A1A1A]/65">
                 {eyebrow}
@@ -124,9 +124,11 @@ export default function HeroCampaignBand({
               />
             </div>
 
-            {/* Starburst is a baked SHAPE; the digits are DOM text on top of it. */}
+            {/* Starburst is a baked SHAPE; the digits are DOM text on top of it.
+                It stays inside the image column: reaching left into the copy
+                column (the old md:-left-32) covered the hero CTAs. */}
             {price && (
-              <div className="hero-burst absolute bottom-2 -left-6 h-32 w-32 sm:h-40 sm:w-40 md:bottom-6 md:-left-32 md:h-48 md:w-48">
+              <div className="hero-burst absolute bottom-2 left-0 h-32 w-32 sm:h-40 sm:w-40 md:bottom-6 md:left-4 md:h-48 md:w-48 lg:-left-2">
                 <svg
                   aria-hidden
                   viewBox="0 0 100 100"

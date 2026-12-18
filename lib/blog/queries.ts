@@ -72,6 +72,7 @@ function toBlogView(
     // Drafts have no publish date; fall back to when the row was created so
     // the editor never has to render an empty date.
     publishedAt: (row.publishedAt ?? row.createdAt).toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
     category: category ? toTerm(category) : null,
     tags: postTags,
   };
@@ -188,21 +189,38 @@ export async function getRelatedBlogs(
   );
 }
 
-/** Slugs and timestamps for the sitemap. */
+/**
+ * Slugs, timestamps and cover images for the sitemap. Posts set to noindex in
+ * the editor are left out: listing a URL in the sitemap while the page says
+ * "noindex" sends search engines contradictory signals.
+ */
 export async function getPublishedBlogSlugs(): Promise<
-  Array<{ slug: string; updatedAt: Date }>
+  Array<{ slug: string; title: string; updatedAt: Date; featuredImage: string }>
 > {
   return publicRead(
     'getPublishedBlogSlugs',
-    () =>
-      getDb()
-        .select({ slug: blogs.slug, updatedAt: blogs.updatedAt })
+    async () => {
+      const rows = await getDb()
+        .select({
+          slug: blogs.slug,
+          title: blogs.title,
+          updatedAt: blogs.updatedAt,
+          featuredImage: blogs.featuredImage,
+        })
         .from(blogs)
-        .where(eq(blogs.status, 'published'))
-        .orderBy(desc(blogs.publishedAt)),
+        .where(and(eq(blogs.status, 'published'), eq(blogs.robotsIndex, true)))
+        .orderBy(desc(blogs.publishedAt));
+
+      return rows.map((row) => ({
+        ...row,
+        featuredImage: row.featuredImage || BLOG_COVER_FALLBACK,
+      }));
+    },
     BLOG_SEED.map((post) => ({
       slug: post.slug,
-      updatedAt: new Date(post.publishedAt),
+      title: post.title,
+      updatedAt: new Date(post.updatedAt ?? post.publishedAt),
+      featuredImage: post.featuredImage,
     })),
   );
 }

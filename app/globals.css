@@ -807,6 +807,30 @@ footer h1, footer h2, footer .logo-text {
   margin: 1.5em 0;
 }
 
+/* Tables scroll sideways on narrow screens instead of breaking the column. */
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid #E2E8F0;
+  padding: 0.6em 0.9em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose th {
+  background: #F7F7F7;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
 /* ============================================
    CAMPAIGN BAND — motion layer
    Pure CSS so the resting state is the VISIBLE state; JS entrance variants used to

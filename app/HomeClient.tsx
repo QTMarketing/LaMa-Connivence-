@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Coffee, ShoppingBag, IceCream, ShoppingCart, Package, UtensilsCrossed, MapPin, ArrowRight, Gift, Star, TrendingUp, Zap, Instagram, Facebook, Twitter, ChevronDown, Search, Clock } from 'lucide-react';
+import { Coffee, ShoppingBag, IceCream, ShoppingCart, Package, UtensilsCrossed, MapPin, ArrowRight, Gift, Star, TrendingUp, Zap, Instagram, Facebook, Twitter, ChevronDown, Search, Clock, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { readingMinutes, type BlogView } from '@/lib/blog/types';
@@ -137,7 +137,7 @@ export default function HomeClient({
         }
       >
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link
               href={activeHero?.ctaLink ?? '/stores'}
               className="btn-primary inline-flex w-fit items-center gap-2 !bg-[#1A1A1A] text-base !text-white shadow-[0_6px_18px_rgba(26,26,26,0.28)] hover:!bg-black md:text-lg"
@@ -151,6 +151,13 @@ export default function HomeClient({
             >
               See Current Deals
               <ArrowRight size={18} />
+            </Link>
+            <Link
+              href="/media/blog"
+              className="btn-secondary inline-flex w-fit items-center gap-2 border-2 !border-transparent !bg-white text-base !text-[#1A1A1A] shadow-[0_6px_18px_rgba(26,26,26,0.12)] hover:!bg-[#FAFAF5] md:text-lg"
+            >
+              Read Our Blog
+              <BookOpen size={18} />
             </Link>
           </div>
 

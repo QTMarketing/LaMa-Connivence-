@@ -95,7 +95,7 @@ export const FAQ_SEED: Array<{ question: string; answer: string }> = [
 
 export const HERO_SLIDE_SEED: Omit<HeroSlideView, 'id' | 'published'>[] = [
   {
-    italicText: 'Open 24/7 · 96 neighborhood locations',
+    italicText: 'Open 24/7 · 136 neighborhood locations (as\u00a0of\u00a02026)',
     headline: 'Fuel Up Fast.',
     bodyText:
       'Fresh hot dogs, crispy taquitos, coffee, and cold drinks, ready when you are.',

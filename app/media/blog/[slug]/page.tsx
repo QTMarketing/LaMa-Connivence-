@@ -6,6 +6,8 @@ import {
   getPublishedBlogBySlug,
   getRelatedBlogs,
 } from '@/lib/blog/queries';
+import JsonLd from '@/components/JsonLd';
+import { blogPostJsonLd } from '@/lib/blog/schema';
 import { getBlogSeo } from '@/lib/blog/seo';
 
 import BlogPostClient from './BlogPostClient';
@@ -33,6 +35,9 @@ export default async function BlogPostPage({ params }: Params) {
   const safeContent = DOMPurify.sanitize(post.content);
 
   return (
-    <BlogPostClient post={post} safeContent={safeContent} related={related} />
+    <>
+      <JsonLd data={blogPostJsonLd(post)} />
+      <BlogPostClient post={post} safeContent={safeContent} related={related} />
+    </>
   );
 }
