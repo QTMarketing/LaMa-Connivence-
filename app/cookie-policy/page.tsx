@@ -6,8 +6,12 @@ import LegalPage, {
   LegalList,
   LegalSection,
 } from '@/components/LegalPage';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/cookie-policy') },
   title: 'Cookie Policy | LaMa Convenience',
   description:
     'How the LaMa Convenience website uses cookies and similar technologies, and how you can control them.',
@@ -17,6 +21,8 @@ export const dynamic = 'force-dynamic';
 
 export default function CookiePolicyPage() {
   return (
+    <>
+      <JsonLd data={pageJsonLd({ name: 'Cookie Policy', description: metadata.description ?? undefined, path: '/cookie-policy', crumbs: [{ name: 'Cookie Policy', path: '/cookie-policy' }] })} />
     <LegalPage
       title="Cookie Policy"
       subtitle="Learn how we use cookies on our website."
@@ -86,5 +92,6 @@ export default function CookiePolicyPage() {
         <LegalContact purpose="For questions about cookies on this website:" />
       </LegalSection>
     </LegalPage>
+    </>
   );
 }

@@ -132,6 +132,15 @@ export default function Navbar() {
             >
               Careers
             </Link>
+            <Link
+              href="/media/blog"
+              className={`nav-link-premium relative text-[22px] xl:text-[24px] font-bold tracking-[0.01em] ${
+                pathname?.startsWith('/media/blog') ? 'text-primary' : 'text-[#1A1A1A]'
+              } transition-colors duration-300`}
+              style={{ fontFamily: 'var(--font-rajdhani), sans-serif' }}
+            >
+              Blog
+            </Link>
             </nav>
           </div>
 
@@ -251,6 +260,20 @@ export default function Navbar() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Careers
+                  </Link>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: 0.65 }}
+                >
+                  <Link
+                    href="/media/blog"
+                    className="nav-link-premium-mobile relative text-[16px] font-bold tracking-[0.01em] text-[#1A1A1A] py-4 block transition-colors duration-300"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Blog
                   </Link>
                 </motion.div>
 

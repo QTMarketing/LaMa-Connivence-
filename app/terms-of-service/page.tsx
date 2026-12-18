@@ -6,8 +6,12 @@ import LegalPage, {
   LegalList,
   LegalSection,
 } from '@/components/LegalPage';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd } from '@/lib/seo/pages';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl('/terms-of-service') },
   title: 'Terms of Service | LaMa Convenience',
   description:
     'The terms that apply when you use the LaMa Convenience website, including deals, store information and job applications.',
@@ -17,6 +21,8 @@ export const dynamic = 'force-dynamic';
 
 export default function TermsOfServicePage() {
   return (
+    <>
+      <JsonLd data={pageJsonLd({ name: 'Terms of Service', description: metadata.description ?? undefined, path: '/terms-of-service', crumbs: [{ name: 'Terms of Service', path: '/terms-of-service' }] })} />
     <LegalPage
       title="Terms of Service"
       subtitle="The terms that govern your use of the LaMa Convenience website."
@@ -129,5 +135,6 @@ export default function TermsOfServicePage() {
         <LegalContact purpose="For questions about these terms:" />
       </LegalSection>
     </LegalPage>
+    </>
   );
 }

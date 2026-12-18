@@ -9,26 +9,27 @@ export async function GET() {
 
   let robotsTxt = '';
 
+  // /admin is deliberately NOT disallowed. Admin pages carry a noindex tag
+  // (app/admin/layout.tsx), and a crawler blocked here would never fetch the
+  // page to see it, so a linked /admin/login could still be listed. Every other
+  // admin route redirects to the login when signed out (proxy.ts).
+
   // Default rules for all bots
   robotsTxt += 'User-agent: *\n';
   robotsTxt += 'Allow: /\n';
-  robotsTxt += 'Disallow: /admin/\n';
   robotsTxt += 'Disallow: /api/\n';
-  robotsTxt += 'Disallow: /admin/*\n';
   robotsTxt += 'Disallow: *.json\n';
   robotsTxt += '\n';
 
   // Googlebot specific rules
   robotsTxt += 'User-agent: Googlebot\n';
   robotsTxt += 'Allow: /\n';
-  robotsTxt += 'Disallow: /admin/\n';
   robotsTxt += 'Disallow: /api/\n';
   robotsTxt += '\n';
 
   // Bingbot specific rules
   robotsTxt += 'User-agent: Bingbot\n';
   robotsTxt += 'Allow: /\n';
-  robotsTxt += 'Disallow: /admin/\n';
   robotsTxt += 'Disallow: /api/\n';
   robotsTxt += '\n';
 

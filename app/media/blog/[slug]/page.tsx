@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import DOMPurify from 'isomorphic-dompurify';
 
 import {
   getPublishedBlogBySlug,
   getRelatedBlogs,
 } from '@/lib/blog/queries';
+import JsonLd from '@/components/JsonLd';
+import { blogPostJsonLd } from '@/lib/blog/schema';
 import { getBlogSeo } from '@/lib/blog/seo';
+import { sanitizePostHtml } from '@/lib/content/sanitizePostHtml';
 
 import BlogPostClient from './BlogPostClient';
 
@@ -30,9 +32,12 @@ export default async function BlogPostPage({ params }: Params) {
 
   // Sanitising on the server means the browser never holds the raw HTML, and
   // the content is identical on first paint.
-  const safeContent = DOMPurify.sanitize(post.content);
+  const safeContent = sanitizePostHtml(post.content);
 
   return (
-    <BlogPostClient post={post} safeContent={safeContent} related={related} />
+    <>
+      <JsonLd data={blogPostJsonLd(post)} />
+      <BlogPostClient post={post} safeContent={safeContent} related={related} />
+    </>
   );
 }

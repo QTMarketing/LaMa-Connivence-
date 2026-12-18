@@ -1,7 +1,11 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import { getStoreById } from '@/lib/stores/queries';
+import { storeJsonLd, storePath } from '@/lib/stores/schema';
+import { SITE_NAME, absoluteUrl } from '@/lib/seo/site';
 import { MapPin, Phone, Clock, ArrowLeft } from 'lucide-react';
 
 type StoreDetailPageProps = {
@@ -9,6 +13,21 @@ type StoreDetailPageProps = {
 };
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: StoreDetailPageProps): Promise<Metadata> {
+  const id = Number((await params).id);
+  const store = Number.isNaN(id) ? undefined : await getStoreById(id);
+  if (!store) return { title: `Store not found | ${SITE_NAME}` };
+
+  const url = absoluteUrl(storePath(store.id));
+  const description = `${store.name}, a ${SITE_NAME} location at ${store.address}. Directions and store details.`;
+  return {
+    title: `${store.name} | ${SITE_NAME}`,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', url, siteName: SITE_NAME, title: store.name, description },
+  };
+}
 
 export default async function StoreDetailPage({ params }: StoreDetailPageProps) {
   const { id: rawId } = await params;
@@ -25,6 +44,7 @@ export default async function StoreDetailPage({ params }: StoreDetailPageProps) 
 
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={storeJsonLd(store)} />
       <section className="relative pt-8 pb-12 md:pt-12 md:pb-16 lg:pt-16 lg:pb-20 bg-[#FAFAF5]">
         <div className="container-standard px-4 md:px-6">
           <Link

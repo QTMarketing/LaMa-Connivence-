@@ -2,10 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, User } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 
-import { formatBlogDate, type BlogView } from '@/lib/blog/types';
+import BlogCard, { BlogMeta, CategoryPill } from '@/components/blog/BlogCard';
+import SocialShare from '@/components/SocialShare';
+import type { BlogView } from '@/lib/blog/types';
 
 interface Props {
   post: BlogView;
@@ -15,137 +17,168 @@ interface Props {
 }
 
 export default function BlogPostClient({ post, safeContent, related }: Props) {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  const url = `/media/blog/${post.slug}`;
+
   return (
     <div className="min-h-screen bg-white">
-      <section className="border-b border-gray-200 bg-gray-50 py-4">
-        <div className="container-standard px-4 md:px-6">
-          <Link
-            href="/media/blog"
-            className="typography-body-sm inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
-          >
-            <ArrowLeft size={16} />
-            Back to Blog
-          </Link>
-        </div>
-      </section>
+      {/* Reading progress */}
+      <motion.div
+        aria-hidden
+        className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[#FF6B35]"
+        style={{ scaleX: progress }}
+      />
 
-      <article className="py-8 md:py-12">
-        <div className="container-standard px-4 md:px-6">
-          <div className="mx-auto max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-8"
+      <article>
+        {/* Header */}
+        <header className="bg-[#FAFAF5] pb-24 pt-6 md:pb-32 md:pt-8">
+          <div className="container-standard px-4 md:px-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="typography-caption mb-8 flex flex-wrap items-center gap-1 text-[#4A5568] md:mb-12"
             >
-              <div className="typography-body-sm mb-4 flex flex-wrap items-center gap-4 text-gray-600">
-                <span className="flex items-center gap-2">
-                  <Clock size={16} />
-                  {formatBlogDate(post.publishedAt)}
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-2">
-                  <User size={16} />
-                  {post.author}
-                </span>
-                {post.category && (
-                  <>
-                    <span>•</span>
-                    <span className="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary">
-                      {post.category.name}
-                    </span>
-                  </>
-                )}
-              </div>
-
-              <h1 className="typography-h1 mb-6 text-secondary">{post.title}</h1>
-
-              {post.excerpt && (
-                <p className="typography-body-lg text-gray-600">
-                  {post.excerpt}
-                </p>
+              <Link href="/" className="hover:text-[#E55A2B]">Home</Link>
+              <ChevronRight size={14} aria-hidden />
+              <Link href="/media/blog" className="hover:text-[#E55A2B]">Blog</Link>
+              {post.category && (
+                <>
+                  <ChevronRight size={14} aria-hidden />
+                  <span className="text-[#1A1A1A]">{post.category.name}</span>
+                </>
               )}
-            </motion.div>
+            </nav>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-md bg-gray-200"
+              transition={{ duration: 0.5 }}
+              className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center"
             >
-              <Image
-                src={post.featuredImage}
-                alt={post.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 896px"
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: safeContent }}
-            />
-
-            {post.tags.length > 0 && (
-              <div className="mt-10 flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag.id}
-                    className="typography-body-sm rounded-full bg-gray-100 px-3 py-1 text-gray-700"
-                  >
-                    {tag.name}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {related.length > 0 && (
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="mt-16 border-t border-gray-200 pt-12"
-              >
-                <h2 className="typography-h2 mb-8 text-secondary">
-                  Related Posts
-                </h2>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                  {related.map((item) => (
-                    <Link
-                      key={item.id}
-                      href={`/media/blog/${item.slug}`}
-                      className="card group block overflow-hidden transition-all duration-300 hover:shadow-lg"
-                    >
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
-                        <Image
-                          src={item.featuredImage}
-                          alt={item.title}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-110"
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h3 className="typography-h4 mb-2 line-clamp-2 text-secondary transition-colors group-hover:text-primary">
-                          {item.title}
-                        </h3>
-                        <p className="typography-body-sm line-clamp-2 text-gray-600">
-                          {item.excerpt}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
+              {post.category && <CategoryPill name={post.category.name} />}
+              <h1 className="typography-h1 text-[#1A1A1A]">{post.title}</h1>
+              {post.excerpt && (
+                <p className="typography-body-lg max-w-2xl text-[#444444]">{post.excerpt}</p>
+              )}
+              <div className="mt-1 flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1A1A1A] text-sm font-bold text-white"
+                >
+                  {post.author.trim().charAt(0).toUpperCase() || 'L'}
+                </span>
+                <div className="text-left">
+                  <p className="text-sm font-semibold text-[#1A1A1A]">{post.author}</p>
+                  <BlogMeta post={post} />
                 </div>
-              </motion.section>
-            )}
+              </div>
+            </motion.div>
+          </div>
+        </header>
+
+        {/* Cover overlaps the header field */}
+        <div className="container-standard -mt-16 px-4 md:-mt-24 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative mx-auto aspect-[16/9] w-full max-w-5xl overflow-hidden rounded-[6px] bg-[#F1F1F1] shadow-[0_12px_28px_rgba(26,26,26,0.12)]"
+          >
+            <Image
+              src={post.featuredImage}
+              alt={post.title}
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
+          </motion.div>
+        </div>
+
+        {/* Body with a sticky share rail on desktop */}
+        <div className="container-standard px-4 py-12 md:px-6 md:py-16">
+          <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-12">
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 flex flex-col gap-6">
+                <div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#4A5568]">
+                    Share
+                  </p>
+                  <SocialShare url={url} title={post.title} description={post.excerpt} />
+                </div>
+                <Link
+                  href="/media/blog"
+                  className="typography-body-sm inline-flex items-center gap-2 font-semibold text-[#1A1A1A] hover:text-[#E55A2B]"
+                >
+                  <ArrowLeft size={16} />
+                  All posts
+                </Link>
+              </div>
+            </aside>
+
+            <div className="min-w-0 max-w-[720px]">
+              <div
+                className="prose max-w-none"
+                dangerouslySetInnerHTML={{ __html: safeContent }}
+              />
+
+              <footer className="mt-12 flex flex-col gap-6 border-t border-[#E2E8F0] pt-8">
+                {post.tags.length > 0 && (
+                  <ul className="flex flex-wrap gap-2" aria-label="Tags">
+                    {post.tags.map((tag) => (
+                      <li
+                        key={tag.id}
+                        className="typography-body-sm rounded-full bg-[#F7F7F7] px-3 py-1 text-[#444444]"
+                      >
+                        #{tag.name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-4 lg:hidden">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-semibold text-[#1A1A1A]">Share</span>
+                    <SocialShare url={url} title={post.title} description={post.excerpt} />
+                  </div>
+                  <Link
+                    href="/media/blog"
+                    className="typography-body-sm inline-flex items-center gap-2 font-semibold text-[#1A1A1A] hover:text-[#E55A2B]"
+                  >
+                    <ArrowLeft size={16} />
+                    All posts
+                  </Link>
+                </div>
+              </footer>
+            </div>
           </div>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section className="section bg-[#F7F7F7]">
+          <div className="container-standard px-4 md:px-6">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <h2 className="typography-h2 text-[#1A1A1A]">Keep reading</h2>
+              <Link
+                href="/media/blog"
+                className="typography-body-sm hidden items-center gap-2 font-semibold text-[#1A1A1A] hover:text-[#E55A2B] sm:inline-flex"
+              >
+                View all posts
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+              {related.map((item) => (
+                <BlogCard
+                  key={item.id}
+                  post={item}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

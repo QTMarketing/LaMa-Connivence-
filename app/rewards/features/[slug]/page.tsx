@@ -1,5 +1,8 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { pageJsonLd, pageMetadata } from '@/lib/seo/pages';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getRewardFeatureBySlug, rewardFeatures } from '@/lib/rewardFeatureData';
@@ -12,14 +15,36 @@ export async function generateStaticParams() {
   return rewardFeatures.map((feature) => ({ slug: feature.slug }));
 }
 
+export async function generateMetadata({ params }: RewardFeatureDetailPageProps): Promise<Metadata> {
+  const feature = getRewardFeatureBySlug((await params).slug);
+  if (!feature) return { title: 'Not found | LaMa Convenience' };
+  return pageMetadata(
+    `${feature.title} | LaMa Rewards`,
+    feature.shortDescription,
+    `/rewards/features/${feature.slug}`,
+  );
+}
+
 export default async function RewardFeatureDetailPage({ params }: RewardFeatureDetailPageProps) {
   const resolvedParams = await params;
   const feature = getRewardFeatureBySlug(resolvedParams.slug);
 
   if (!feature) notFound();
 
+  const path = `/rewards/features/${feature.slug}`;
+  const jsonLd = pageJsonLd({
+    name: feature.title,
+    description: feature.shortDescription,
+    path,
+    crumbs: [
+      { name: 'Rewards', path: '/rewards' },
+      { name: feature.title, path },
+    ],
+  });
+
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={jsonLd} />
       <section className="relative w-full min-h-[340px] sm:h-[400px] md:h-[470px] overflow-hidden">
         <div className="absolute inset-0">
           <Image src={feature.heroImage} alt={feature.title} fill className="object-cover" priority />

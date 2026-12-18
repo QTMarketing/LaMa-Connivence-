@@ -1,7 +1,10 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import { getDealById, getAllDeals } from '@/lib/deals/queries';
+import { pageJsonLd, pageMetadata } from '@/lib/seo/pages';
 import { ArrowLeft, ShoppingBag, Truck } from 'lucide-react';
 import { DealCountdownBadge } from '@/components/DealCountdownBadge';
 import { savingsChipClass } from '@/lib/semantic';
@@ -13,6 +16,13 @@ type DealDetailPageProps = {
 // Now that deals come from Postgres this page reflects admin edits, which it
 // never could while the data lived in localStorage.
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: DealDetailPageProps): Promise<Metadata> {
+  const id = Number((await params).id);
+  const deal = Number.isNaN(id) ? undefined : await getDealById(id);
+  if (!deal) return { title: 'Deal not found | LaMa Convenience' };
+  return pageMetadata(`${deal.title} | Deals at LaMa Convenience`, deal.description, `/deals/${deal.id}`);
+}
 
 export default async function DealDetailPage({ params }: DealDetailPageProps) {
   const { id: rawId } = await params;
@@ -32,8 +42,20 @@ export default async function DealDetailPage({ params }: DealDetailPageProps) {
     .filter(d => d.category === deal.category && d.id !== deal.id)
     .slice(0, 4);
 
+  // WebPage, not Product/Offer: prices can vary by store (see lib/seo/pages.ts).
+  const jsonLd = pageJsonLd({
+    name: deal.title,
+    description: deal.description,
+    path: `/deals/${deal.id}`,
+    crumbs: [
+      { name: 'Deals', path: '/deals' },
+      { name: deal.title, path: `/deals/${deal.id}` },
+    ],
+  });
+
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <section className="bg-gray-50 border-b border-gray-200 py-4">
         <div className="container-standard px-4 md:px-6">
