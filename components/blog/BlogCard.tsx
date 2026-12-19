@@ -53,7 +53,7 @@ export default function BlogCard({
       <div className="relative aspect-[16/10] w-full flex-shrink-0 overflow-hidden bg-[#FAFAF5]">
         <Image
           src={post.featuredImage}
-          alt={post.title}
+          alt={post.featuredImageAlt ?? post.title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           sizes={sizes}

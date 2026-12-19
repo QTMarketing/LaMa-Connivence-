@@ -702,36 +702,6 @@ footer h1, footer h2, footer .logo-text {
   }
 }
 
-/*
-  Blog marquee: motion-design ambient table is 8–20s for small cycles.
-  Track distance ~4 × (440px + 20px) = 1840px → ~48s at ~38px/s (particle ambient 20–60px/s).
-  Linear is required for a seamless loop (progress-bar exception).
-*/
-.blog-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: blog-marquee 48s linear infinite;
-}
-
-.blog-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes blog-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blog-marquee-track {
-    animation: none;
-  }
-
-  .blog-marquee-clone {
-    display: none;
-  }
-}
-
 /* Blog Content Styling */
 .prose {
   color: #1A1A1A;

@@ -10,7 +10,7 @@ Paste into Admin → Blog → New post and keep it as a Draft until reviewed.
 | Author  | Quick Track |
 | Original reporting | Steve Holtz, Content Director, CSP Daily News, Nov. 26, 2019 |
 | Also reported by | Fuels Market News (published by NACS), Nov. 20, 2019; no personal byline |
-| Cover   | /photos/lama.jpg |
+| Cover   | /blog/marshall-acquisition.webp |
 
 ## Body (HTML)
 
