@@ -10,7 +10,7 @@ question below is resolved.
 | Excerpt | Quick Track Inc. is ranked No. 96 on Convenience Store News’ 2026 Top 100, the annual ranking of U.S. convenience store chains compiled with Nielsen TDLinx. |
 | Author  | Quick Track |
 | Source  | “The Great Pivot,” by Melissa Kress & Danielle Romano, Convenience Store News, May 2026, pp. 52–61 |
-| Cover   | /photos/lama.jpg |
+| Cover   | /blog/csnews-top-100-2026.webp |
 
 ## Body (HTML)
 

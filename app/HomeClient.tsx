@@ -1,16 +1,17 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Coffee, ShoppingBag, IceCream, ShoppingCart, Package, UtensilsCrossed, MapPin, ArrowRight, Gift, Star, TrendingUp, Zap, Instagram, Facebook, Twitter, ChevronDown, Search, Clock, BookOpen } from 'lucide-react';
+import { Coffee, ShoppingBag, IceCream, ShoppingCart, Package, UtensilsCrossed, MapPin, ArrowRight, Gift, Star, TrendingUp, Zap, Instagram, Facebook, Twitter, ChevronDown, Search, Clock } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { readingMinutes, type BlogView } from '@/lib/blog/types';
+import type { BlogView } from '@/lib/blog/types';
 import { type Deal } from '@/lib/dealsData';
 import type { HeroSlideView } from '@/lib/settings/queries';
 import { CAMPAIGN } from '@/lib/campaignImages';
 import { useState, useEffect, useLayoutEffect } from 'react';
 import { DealCountdownBadge } from '@/components/DealCountdownBadge';
 import HeroCampaignBand from '@/components/HeroCampaignBand';
+import BlogCard from '@/components/blog/BlogCard';
 import HiringPopup from '@/components/careers/HiringPopup';
 
 interface HomeClientProps {
@@ -151,13 +152,6 @@ export default function HomeClient({
             >
               See Current Deals
               <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="/media/blog"
-              className="btn-secondary inline-flex w-fit items-center gap-2 border-2 !border-transparent !bg-white text-base !text-[#1A1A1A] shadow-[0_6px_18px_rgba(26,26,26,0.12)] hover:!bg-[#FAFAF5] md:text-lg"
-            >
-              Read Our Blog
-              <BookOpen size={18} />
             </Link>
           </div>
 
@@ -681,70 +675,61 @@ export default function HomeClient({
         </div>
       </section>
 
-      {/* Blog & News Section */}
-      <section className="py-12 sm:py-16 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      {/* Blog — latest posts on the home page; "See more" opens the full blog.
+          id="blog" lets links jump here (/#blog); scroll-mt clears the sticky
+          header (h-16 / lg:h-20). */}
+      <section id="blog" className="scroll-mt-16 bg-white py-12 sm:py-16 md:py-20 lg:scroll-mt-20">
+        <div className="container-standard px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12 sm:mb-16"
+            transition={{ duration: 0.5 }}
+            className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between"
           >
-            <h2 className="typography-h2 text-secondary mb-4">
-              Most Recent Post
-            </h2>
-            <p className="typography-body-lg text-gray-600 max-w-2xl mx-auto">
-              Read our most recent post for the latest news and insights.
-            </p>
+            <div>
+              {/* #E55A2B, not #FF6B35: the lighter orange is under 3:1 on
+                  white and fails contrast even as large text (DESIGN.md). */}
+              <h2 className="typography-display font-black text-[#E55A2B]">Blog</h2>
+              <p className="typography-body-lg mt-2 max-w-xl text-[#444444]">
+                News, guides and stories from your neighborhood LaMa.
+              </p>
+            </div>
+            {/* Visibility is on the wrapper: .btn-secondary sets display
+                outside Tailwind's layers, so `hidden` on the link itself loses. */}
+            <div className="hidden sm:block">
+              <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
+                See more
+                <ArrowRight size={18} />
+              </Link>
+            </div>
           </motion.div>
-        </div>
 
-        <div className="relative w-full overflow-hidden">
-          <div className="blog-marquee-track pl-4 sm:pl-6">
-            {[0, 1].map((copy) => (
-              <div
-                key={`blog-copy-${copy}`}
-                className={`flex gap-5 pr-5 ${copy === 1 ? 'blog-marquee-clone' : ''}`}
-                aria-hidden={copy === 1}
-              >
-                {blogCards.map((blog) => (
-                  <article
-                    key={`${copy}-${blog.id}`}
-                    className="flex-shrink-0 w-[min(88vw,440px)]"
-                  >
-                    <Link
-                      href={`/media/blog/${blog.slug}`}
-                      className="card block h-full group"
-                      tabIndex={copy === 1 ? -1 : undefined}
-                    >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#FAFAF5]">
-                        <Image
-                          src={blog.featuredImage}
-                          alt={blog.title}
-                          fill
-                          className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                          sizes="440px"
-                        />
-                      </div>
-                      <div className="card-body flex flex-col">
-                        <div className="flex items-center gap-2 text-[#4A5568] typography-caption mb-2">
-                          <Clock size={14} />
-                          <span>{readingMinutes(blog.content)} min</span>
-                        </div>
-                        <h3 className="text-lg font-bold text-[#1A1A1A] line-clamp-2 min-h-[2.5em]">
-                          {blog.title}
-                        </h3>
-                        <span className="btn-primary mt-5 w-fit !text-sm !px-5 !py-2.5">
-                          Read More
-                          <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                      </div>
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            ))}
+          {blogCards.length === 0 ? (
+            <p className="typography-body-lg text-[#4A5568]">New stories are on the way.</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+              {blogCards.slice(0, 3).map((post, index) => (
+                <motion.div
+                  key={post.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="h-full"
+                >
+                  <BlogCard post={post} sizes="(max-width: 768px) 100vw, 33vw" />
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {/* On phones the button sits under the cards, where the thumb is. */}
+          <div className="mt-8 flex justify-center sm:hidden">
+            <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
+              See more
+              <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>

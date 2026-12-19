@@ -86,7 +86,7 @@ export default function BlogPostClient({ post, safeContent, related }: Props) {
           >
             <Image
               src={post.featuredImage}
-              alt={post.title}
+              alt={post.featuredImageAlt ?? post.title}
               fill
               priority
               className="object-cover"

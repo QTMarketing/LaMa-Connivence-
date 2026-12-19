@@ -71,7 +71,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogView[] }) {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAFAF5] lg:aspect-auto lg:min-h-[420px]">
                   <Image
                     src={featured.featuredImage}
-                    alt={featured.title}
+                    alt={featured.featuredImageAlt ?? featured.title}
                     fill
                     priority
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"

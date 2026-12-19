@@ -54,7 +54,9 @@ export const BLOG_SEED: BlogView[] = [
         <li><a href="https://www.cspdailynews.com/top-202-convenience-stores-2026" rel="noopener noreferrer">Full list — CSP Top 202 Convenience Stores 2026</a></li>
       </ul>
     `,
-    featuredImage: '/photos/lama.jpg',
+    featuredImage: '/blog/csp-top-202-2026.webp',
+    featuredImageAlt:
+      'LaMa convenience store exterior in daylight, with orange starburst rays in the sky',
     author: 'Quick Track',
     publishedAt: '2026-12-18T12:00:00.000Z',
     category: null,
@@ -85,7 +87,9 @@ export const BLOG_SEED: BlogView[] = [
         <li><a href="https://csnews.com/system/files/downloads/2026-05/CSN_Top100_0526.pdf" rel="noopener noreferrer">2026 Convenience Store News Top 100 (PDF)</a></li>
       </ul>
     `,
-    featuredImage: '/photos/lama.jpg',
+    featuredImage: '/blog/csnews-top-100-2026.webp',
+    featuredImageAlt:
+      'Illustrated map of the six states with LaMa stores, a llama pin in each, on orange',
     author: 'Quick Track',
     publishedAt: '2026-12-18T11:00:00.000Z',
     category: null,
@@ -127,7 +131,9 @@ export const BLOG_SEED: BlogView[] = [
         <li><a href="https://www.cspdailynews.com/top-202-convenience-stores-2026/quick-track" rel="noopener noreferrer">CSP Top 202 Convenience Stores 2026 — Quick Track</a></li>
       </ul>
     `,
-    featuredImage: '/photos/lama.jpg',
+    featuredImage: '/blog/csp-top-202-history.webp',
+    featuredImageAlt:
+      'Four rising orange columns with a starburst and confetti, illustrating growth over the years',
     author: 'Quick Track',
     publishedAt: '2026-12-18T10:00:00.000Z',
     category: null,
@@ -160,7 +166,9 @@ export const BLOG_SEED: BlogView[] = [
         <li><a href="https://fuelsmarketnews.com/east-texas-fuels-c-store-and-fuel-distribution-assets-sold-to-quick-track-pasang-lama/" rel="noopener noreferrer">“East Texas Fuels C-Store and Fuel Distribution Assets Sold to Quick Track,” Fuels Market News, Nov. 20, 2019</a></li>
       </ul>
     `,
-    featuredImage: '/photos/lama.jpg',
+    featuredImage: '/blog/marshall-acquisition.webp',
+    featuredImageAlt:
+      'Orange and ink illustration of a fuel station canopy and convenience store',
     author: 'Quick Track',
     publishedAt: '2026-12-18T09:00:00.000Z',
     category: null,

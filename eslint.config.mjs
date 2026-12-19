@@ -13,6 +13,8 @@ export default defineConfig([
   },
   globalIgnores([
     ".next/**",
+    // Alternate build dir (NEXT_DIST_DIR=.next-3002, see next.config.mjs).
+    ".next-3002/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

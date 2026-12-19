@@ -9,7 +9,7 @@ Paste into Admin → Blog → New post and keep it as a Draft until reviewed.
 | Excerpt | CSP’s annual Top 202 ranking of U.S. convenience-store chains listed Quick Track in 2022, 2023, 2025 and 2026. Here is how the rankings have tracked the company, year by year. |
 | Author  | Quick Track |
 | Original reporting | CSP Daily News, Top 202 Convenience Stores profiles 2022, 2023, 2025, 2026 (no personal byline shown) |
-| Cover   | /photos/lama.jpg |
+| Cover   | /blog/csp-top-202-history.webp |
 
 ## Body (HTML)
 

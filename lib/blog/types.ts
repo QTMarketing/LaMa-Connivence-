@@ -24,6 +24,11 @@ export interface BlogView {
   excerpt: string;
   content: string;
   featuredImage: string;
+  /**
+   * Describes the cover image itself. Absent for database posts, which fall
+   * back to the title; the cover is then announced by the post's name.
+   */
+  featuredImageAlt?: string;
   author: string;
   /** ISO 8601. Formatting is the component's job, not the database's. */
   publishedAt: string;

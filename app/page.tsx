@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default async function Home() {
   const [promoSlides, blogCards, heroSlides, settings, stores] = await Promise.all([
     getHomepagePromos(),
-    getPublishedBlogs(4),
+    getPublishedBlogs(3),
     getPublishedHeroSlides(),
     getSiteSettings(),
     getAllStores(),
