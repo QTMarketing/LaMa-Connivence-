@@ -188,6 +188,65 @@ export default function HomeClient({
         </div>
       </HeroCampaignBand>
 
+      {/* Blog — latest posts on the home page; "See more" opens the full blog.
+          id="blog" lets links jump here (/#blog); scroll-mt clears the sticky
+          header (h-16 / lg:h-20). */}
+      <section id="blog" className="scroll-mt-16 bg-white py-12 sm:py-16 md:py-20 lg:scroll-mt-20">
+        <div className="container-standard px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <div>
+              {/* #E55A2B, not #FF6B35: the lighter orange is under 3:1 on
+                  white and fails contrast even as large text (DESIGN.md). */}
+              <h2 className="typography-display font-black text-[#E55A2B]">Blog</h2>
+              <p className="typography-body-lg mt-2 max-w-xl text-[#444444]">
+                News, guides and stories from your neighborhood LaMa.
+              </p>
+            </div>
+            {/* Visibility is on the wrapper: .btn-secondary sets display
+                outside Tailwind's layers, so `hidden` on the link itself loses. */}
+            <div className="hidden sm:block">
+              <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
+                See more
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </motion.div>
+
+          {blogCards.length === 0 ? (
+            <p className="typography-body-lg text-[#4A5568]">New stories are on the way.</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+              {blogCards.slice(0, 3).map((post, index) => (
+                <motion.div
+                  key={post.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="h-full"
+                >
+                  <BlogCard post={post} sizes="(max-width: 768px) 100vw, 33vw" />
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {/* On phones the button sits under the cards, where the thumb is. */}
+          <div className="mt-8 flex justify-center sm:hidden">
+            <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
+              See more
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Loyalty + Current Promos Section - 7-Eleven style two-up cards */}
       <section className="bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
@@ -671,65 +730,6 @@ export default function HomeClient({
                 className="origin-bottom object-contain scale-[1.22]"
               />
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Blog — latest posts on the home page; "See more" opens the full blog.
-          id="blog" lets links jump here (/#blog); scroll-mt clears the sticky
-          header (h-16 / lg:h-20). */}
-      <section id="blog" className="scroll-mt-16 bg-white py-12 sm:py-16 md:py-20 lg:scroll-mt-20">
-        <div className="container-standard px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between"
-          >
-            <div>
-              {/* #E55A2B, not #FF6B35: the lighter orange is under 3:1 on
-                  white and fails contrast even as large text (DESIGN.md). */}
-              <h2 className="typography-display font-black text-[#E55A2B]">Blog</h2>
-              <p className="typography-body-lg mt-2 max-w-xl text-[#444444]">
-                News, guides and stories from your neighborhood LaMa.
-              </p>
-            </div>
-            {/* Visibility is on the wrapper: .btn-secondary sets display
-                outside Tailwind's layers, so `hidden` on the link itself loses. */}
-            <div className="hidden sm:block">
-              <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
-                See more
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </motion.div>
-
-          {blogCards.length === 0 ? (
-            <p className="typography-body-lg text-[#4A5568]">New stories are on the way.</p>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-              {blogCards.slice(0, 3).map((post, index) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="h-full"
-                >
-                  <BlogCard post={post} sizes="(max-width: 768px) 100vw, 33vw" />
-                </motion.div>
-              ))}
-            </div>
-          )}
-
-          {/* On phones the button sits under the cards, where the thumb is. */}
-          <div className="mt-8 flex justify-center sm:hidden">
-            <Link href="/media/blog" className="btn-secondary inline-flex items-center gap-2">
-              See more
-              <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </section>
