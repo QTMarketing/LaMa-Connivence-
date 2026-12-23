@@ -258,8 +258,19 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                 // Newsletter subscription logic can be added here
               }}
             >
+              {/* id + name + label: without them Chrome flags "A form field
+                  element should have an id or name attribute", autofill can't
+                  match the field, and screen readers announce no purpose.
+                  The id is namespaced because the footer is on every page,
+                  including ones whose forms already use id="email". */}
+              <label htmlFor="footer-newsletter-email" className="sr-only">
+                Email address
+              </label>
               <input
+                id="footer-newsletter-email"
+                name="newsletterEmail"
                 type="email"
+                autoComplete="email"
                 placeholder="Enter your email"
                 className="w-full rounded-[6px] border border-white/15 bg-white/5 px-4 py-3 typography-body text-white placeholder:text-white/40 focus:border-primary focus:outline-none transition-[border-color,background-color] duration-300"
                 required

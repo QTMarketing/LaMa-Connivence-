@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Loader2, Paperclip, Send } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Loader2, Paperclip, Send } from 'lucide-react';
 
 import {
   CV_ACCEPT_ATTRIBUTE,
@@ -24,8 +24,20 @@ interface ApplicationFormProps {
   askPosition?: boolean;
 }
 
+// The ring makes keyboard focus visible; a border colour change alone is too
+// faint to find a focused field (DESIGN.md: orange is the focus/CTA strike).
 const inputClass =
-  'w-full rounded-md border border-[#E2E8F0] bg-white px-4 py-3 text-[#1A1A1A] transition-colors focus:border-[#FF6B35] focus:outline-none';
+  'w-full rounded-md border border-[#E2E8F0] bg-white px-4 py-3 text-[#1A1A1A] transition-[border-color,box-shadow] focus:border-[#FF6B35] focus:outline-none focus:ring-2 focus:ring-[#FF6B35]/25';
+
+/**
+ * The browser-default select draws its own arrow, padding and background, and
+ * they differ between Chrome, Safari and mobile. appearance-none drops all of
+ * that so the field matches the text inputs; the chevron is drawn separately.
+ * The option list itself stays native, which is the usable picker for ~96
+ * stores on a phone.
+ */
+const selectClass =
+  'w-full min-h-[48px] cursor-pointer appearance-none rounded-md border border-[#E2E8F0] bg-white py-3 pl-4 pr-11 transition-[border-color,box-shadow] hover:border-[#CBD5E0] focus:border-[#FF6B35] focus:outline-none focus:ring-2 focus:ring-[#FF6B35]/25 [&>option]:text-[#1A1A1A]';
 
 const labelClass = 'mb-2 block text-sm font-semibold text-[#1A1A1A]';
 
@@ -227,26 +239,34 @@ export default function ApplicationForm({
               Preferred store
               {storeRequired && <span className="text-[#FF6B35]"> *</span>}
             </label>
-            <select
-              id="preferredStoreId"
-              name="preferredStoreId"
-              value={preferredStoreId}
-              onChange={(e) => setPreferredStoreId(e.target.value)}
-              required={storeRequired}
-              className={inputClass}
-            >
-              <option value="">
-                {storeRequired ? 'Select a store' : 'Any / not sure yet'}
-              </option>
-              {stores.map((store) => (
-                <option key={store.id} value={store.id}>
-                  {store.name}
-                  {store.city || store.state
-                    ? ` — ${[store.city, store.state].filter(Boolean).join(', ')}`
-                    : ''}
+            <div className="relative">
+              <select
+                id="preferredStoreId"
+                name="preferredStoreId"
+                value={preferredStoreId}
+                onChange={(e) => setPreferredStoreId(e.target.value)}
+                required={storeRequired}
+                // Grey while the placeholder is showing, ink once a store is chosen.
+                className={`${selectClass} ${preferredStoreId ? 'text-[#1A1A1A]' : 'text-[#4A5568]'}`}
+              >
+                <option value="">
+                  {storeRequired ? 'Select a store' : 'Any / not sure yet'}
                 </option>
-              ))}
-            </select>
+                {stores.map((store) => (
+                  <option key={store.id} value={store.id}>
+                    {store.name}
+                    {store.city || store.state
+                      ? ` — ${[store.city, store.state].filter(Boolean).join(', ')}`
+                      : ''}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={20}
+                aria-hidden
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#4A5568]"
+              />
+            </div>
             {initialStoreId && preferredStoreId === String(initialStoreId) && (
               <p className="mt-2 text-xs text-[#4A5568]">
                 Pre-selected from the store QR code you scanned.
