@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, ChevronDown, Loader2, Paperclip, Send } from 'lucide-react';
+import { CheckCircle2, Loader2, Paperclip, Send } from 'lucide-react';
 
 import {
   CV_ACCEPT_ATTRIBUTE,
@@ -9,6 +9,8 @@ import {
   MAX_CV_LABEL,
 } from '@/lib/careers/upload';
 import type { StoreOption } from '@/lib/careers/types';
+
+import StorePicker from './StorePicker';
 
 interface ApplicationFormProps {
   /** Omitted for a general application not tied to a posting. */
@@ -28,16 +30,6 @@ interface ApplicationFormProps {
 // faint to find a focused field (DESIGN.md: orange is the focus/CTA strike).
 const inputClass =
   'w-full rounded-md border border-[#E2E8F0] bg-white px-4 py-3 text-[#1A1A1A] transition-[border-color,box-shadow] focus:border-[#FF6B35] focus:outline-none focus:ring-2 focus:ring-[#FF6B35]/25';
-
-/**
- * The browser-default select draws its own arrow, padding and background, and
- * they differ between Chrome, Safari and mobile. appearance-none drops all of
- * that so the field matches the text inputs; the chevron is drawn separately.
- * The option list itself stays native, which is the usable picker for ~96
- * stores on a phone.
- */
-const selectClass =
-  'w-full min-h-[48px] cursor-pointer appearance-none rounded-md border border-[#E2E8F0] bg-white py-3 pl-4 pr-11 transition-[border-color,box-shadow] hover:border-[#CBD5E0] focus:border-[#FF6B35] focus:outline-none focus:ring-2 focus:ring-[#FF6B35]/25 [&>option]:text-[#1A1A1A]';
 
 const labelClass = 'mb-2 block text-sm font-semibold text-[#1A1A1A]';
 
@@ -80,6 +72,7 @@ export default function ApplicationForm({
 
     if (storeRequired && !preferredStoreId) {
       setError('Please choose the store you want to work at.');
+      document.getElementById('preferredStoreId')?.focus();
       return;
     }
 
@@ -239,34 +232,18 @@ export default function ApplicationForm({
               Preferred store
               {storeRequired && <span className="text-[#FF6B35]"> *</span>}
             </label>
-            <div className="relative">
-              <select
-                id="preferredStoreId"
-                name="preferredStoreId"
-                value={preferredStoreId}
-                onChange={(e) => setPreferredStoreId(e.target.value)}
-                required={storeRequired}
-                // Grey while the placeholder is showing, ink once a store is chosen.
-                className={`${selectClass} ${preferredStoreId ? 'text-[#1A1A1A]' : 'text-[#4A5568]'}`}
-              >
-                <option value="">
-                  {storeRequired ? 'Select a store' : 'Any / not sure yet'}
-                </option>
-                {stores.map((store) => (
-                  <option key={store.id} value={store.id}>
-                    {store.name}
-                    {store.city || store.state
-                      ? ` — ${[store.city, store.state].filter(Boolean).join(', ')}`
-                      : ''}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                size={20}
-                aria-hidden
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#4A5568]"
-              />
-            </div>
+            {/* Custom picker: the native select's open list is OS-drawn and
+                cannot match the site (see StorePicker). */}
+            <StorePicker
+              id="preferredStoreId"
+              name="preferredStoreId"
+              stores={stores}
+              value={preferredStoreId}
+              onChange={setPreferredStoreId}
+              placeholder={storeRequired ? 'Select a store' : 'Any / not sure yet'}
+              required={storeRequired}
+              allowNone={!storeRequired}
+            />
             {initialStoreId && preferredStoreId === String(initialStoreId) && (
               <p className="mt-2 text-xs text-[#4A5568]">
                 Pre-selected from the store QR code you scanned.
