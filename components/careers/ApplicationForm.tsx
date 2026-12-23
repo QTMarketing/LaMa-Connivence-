@@ -10,6 +10,8 @@ import {
 } from '@/lib/careers/upload';
 import type { StoreOption } from '@/lib/careers/types';
 
+import StorePicker from './StorePicker';
+
 interface ApplicationFormProps {
   /** Omitted for a general application not tied to a posting. */
   jobId?: string;
@@ -24,8 +26,10 @@ interface ApplicationFormProps {
   askPosition?: boolean;
 }
 
+// The ring makes keyboard focus visible; a border colour change alone is too
+// faint to find a focused field (DESIGN.md: orange is the focus/CTA strike).
 const inputClass =
-  'w-full rounded-md border border-[#E2E8F0] bg-white px-4 py-3 text-[#1A1A1A] transition-colors focus:border-[#FF6B35] focus:outline-none';
+  'w-full rounded-md border border-[#E2E8F0] bg-white px-4 py-3 text-[#1A1A1A] transition-[border-color,box-shadow] focus:border-[#FF6B35] focus:outline-none focus:ring-2 focus:ring-[#FF6B35]/25';
 
 const labelClass = 'mb-2 block text-sm font-semibold text-[#1A1A1A]';
 
@@ -68,6 +72,7 @@ export default function ApplicationForm({
 
     if (storeRequired && !preferredStoreId) {
       setError('Please choose the store you want to work at.');
+      document.getElementById('preferredStoreId')?.focus();
       return;
     }
 
@@ -227,26 +232,18 @@ export default function ApplicationForm({
               Preferred store
               {storeRequired && <span className="text-[#FF6B35]"> *</span>}
             </label>
-            <select
+            {/* Custom picker: the native select's open list is OS-drawn and
+                cannot match the site (see StorePicker). */}
+            <StorePicker
               id="preferredStoreId"
               name="preferredStoreId"
+              stores={stores}
               value={preferredStoreId}
-              onChange={(e) => setPreferredStoreId(e.target.value)}
+              onChange={setPreferredStoreId}
+              placeholder={storeRequired ? 'Select a store' : 'Any / not sure yet'}
               required={storeRequired}
-              className={inputClass}
-            >
-              <option value="">
-                {storeRequired ? 'Select a store' : 'Any / not sure yet'}
-              </option>
-              {stores.map((store) => (
-                <option key={store.id} value={store.id}>
-                  {store.name}
-                  {store.city || store.state
-                    ? ` — ${[store.city, store.state].filter(Boolean).join(', ')}`
-                    : ''}
-                </option>
-              ))}
-            </select>
+              allowNone={!storeRequired}
+            />
             {initialStoreId && preferredStoreId === String(initialStoreId) && (
               <p className="mt-2 text-xs text-[#4A5568]">
                 Pre-selected from the store QR code you scanned.
